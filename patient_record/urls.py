@@ -16,7 +16,11 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
+from reports import views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('report/', views.report_view, name='report'),
+    path('export/pdf/', views.export_pdf, name='export_pdf'),
 ]
+

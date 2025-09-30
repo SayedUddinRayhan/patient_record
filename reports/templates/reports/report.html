@@ -1,0 +1,46 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Doctor Referral Report</title>
+  <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="p-4">
+  <h2>Doctor Referral Report</h2>
+  
+  <form method="get" class="mb-4">
+    <div class="row g-2">
+      <div class="col">
+        <input type="date" name="start_date" class="form-control" required>
+      </div>
+      <div class="col">
+        <input type="date" name="end_date" class="form-control" required>
+      </div>
+      <div class="col">
+        <button type="submit" class="btn btn-primary">Filter</button>
+      </div>
+    </div>
+  </form>
+
+  <canvas id="referralChart" height="100"></canvas>
+
+  <script>
+    const ctx = document.getElementById('referralChart');
+    new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: {{ labels|safe }},
+        datasets: [{
+          label: 'Patients Referred',
+          data: {{ data|safe }},
+          backgroundColor: 'rgba(54, 162, 235, 0.7)'
+        }]
+      }
+    });
+  </script>
+
+  <a href="{% url 'export_pdf' %}" class="btn btn-success mt-3">Export to PDF</a>
+</body>
+</html>
